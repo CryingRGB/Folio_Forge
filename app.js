@@ -1,5 +1,35 @@
 const KEY = 'ff_min_state';
-const esc = s => String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+function esc(text) {
+
+  if (text == null) {
+    return "";
+  }
+
+
+  let str = String(text);
+  let safeText = "";
+
+
+  for (let i = 0; i < str.length; i++) {
+    let char = str[i];
+
+    if (char === "&") {
+      safeText += "&amp;";
+    } else if (char === "<") {
+      safeText += "&lt;";
+    } else if (char === ">") {
+      safeText += "&gt;";
+    } else if (char === '"') {
+      safeText += "&quot;";
+    } else if (char === "'") {
+      safeText += "&#39;";
+    } else {
+      safeText += char;
+    }
+  }
+
+  return safeText;
+}
 const getState = () => JSON.parse(localStorage.getItem(KEY) || '{"user":null,"sl":[],"me":null}');
 const setState = st => localStorage.setItem(KEY, JSON.stringify(st));
 
