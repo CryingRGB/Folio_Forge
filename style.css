@@ -1,0 +1,562 @@
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.css-toggle {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+:root {
+  --accent: #1e3a8a;
+  --accent-hover: #1d4ed8;
+  --accent-soft: #eff6ff;
+}
+
+body.theme-recruiter {
+  --accent: #0f766e;
+  --accent-hover: #0d9488;
+  --accent-soft: #f0fdfa;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: #f8fafc;
+  color: #0f172a;
+  line-height: 1.5;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.container {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+/* Role Visibility Controlled Purely by CSS */
+body.theme-student .recruiter-only {
+  display: none !important;
+}
+
+body.theme-recruiter .student-only {
+  display: none !important;
+}
+
+/* Header */
+.topbar {
+  background: #ffffff;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+body.theme-student .topbar {
+  border-bottom-color: #bfdbfe;
+}
+
+body.theme-recruiter .topbar {
+  border-bottom-color: #99f6e4;
+}
+
+.topbar .container {
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+.nav-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand {
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--accent);
+}
+
+.role-badge {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.role-badge.student {
+  background: #eff6ff;
+  color: #1e3a8a;
+  border: 1px solid #bfdbfe;
+}
+
+.role-badge.recruiter {
+  background: #f0fdfa;
+  color: #0f766e;
+  border: 1px solid #99f6e4;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.nav-links a {
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  color: #475569;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.user-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #475569;
+}
+
+/* Cards & Grids */
+.card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.muted {
+  color: #64748b;
+}
+
+/* Auth / Login Page — Pure CSS Tabs */
+.auth-wrap {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 24px;
+  align-items: start;
+  padding-top: 32px;
+}
+
+.auth-intro h1 {
+  margin-top: 0;
+  font-size: 28px;
+}
+
+.role-compare {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.student-border {
+  border-left: 4px solid #1e3a8a;
+}
+
+.recruiter-border {
+  border-left: 4px solid #0f766e;
+}
+
+.tab-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.tab-btn {
+  display: block;
+  text-align: center;
+  padding: 9px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #334155;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  user-select: none;
+}
+
+#mode-login:checked ~ .tab-row label[for="mode-login"],
+#mode-signup:checked ~ .tab-row label[for="mode-signup"] {
+  background: #1e3a8a;
+  border-color: #1e3a8a;
+  color: #ffffff;
+}
+
+.auth-panel {
+  display: none;
+}
+
+#mode-login:checked ~ #login-form,
+#mode-signup:checked ~ #signup-form {
+  display: flex;
+}
+
+.role-picker {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.role-option {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  cursor: pointer;
+  background: #f8fafc;
+}
+
+.role-option:has(input[value="student"]:checked) {
+  border-color: #1e3a8a;
+  background: #eff6ff;
+}
+
+.role-option:has(input[value="recruiter"]:checked) {
+  border-color: #0f766e;
+  background: #f0fdfa;
+}
+
+.role-option span {
+  display: flex;
+  flex-direction: column;
+}
+
+.role-option small {
+  color: #64748b;
+  font-weight: 400;
+  font-size: 12px;
+}
+
+.org-recruiter {
+  display: none;
+}
+
+#signup-form:has(input[value="recruiter"]:checked) .org-student {
+  display: none;
+}
+
+#signup-form:has(input[value="recruiter"]:checked) .org-recruiter {
+  display: inline;
+}
+
+.demo-box {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid #e2e8f0;
+}
+
+/* Buttons, Inputs, Chips, Pure CSS Check-Buttons */
+.btn-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.btn {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: center;
+  user-select: none;
+}
+
+.btn:hover {
+  background: #f1f5f9;
+}
+
+.btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.btn.primary:hover {
+  background: var(--accent-hover);
+}
+
+.btn.full {
+  width: 100%;
+}
+
+/* Pure HTML & CSS Checkbox Button (for Shortlist & Mark Applied) */
+.check-btn {
+  flex-direction: row;
+  align-items: center;
+  gap: 0;
+}
+
+.check-btn input[type="checkbox"] {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.check-btn .on {
+  display: none;
+}
+
+.check-btn:has(input:checked) {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.check-btn:has(input:checked) .off {
+  display: none;
+}
+
+.check-btn:has(input:checked) .on {
+  display: inline;
+}
+
+.toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 16px 0 20px;
+}
+
+.filter-bar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.chip {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  user-select: none;
+}
+
+/* Pure CSS Active Filter Chips */
+#cat-all:checked ~ .toolbar label[for="cat-all"],
+#cat-design:checked ~ .toolbar label[for="cat-design"],
+#cat-web:checked ~ .toolbar label[for="cat-web"],
+#cat-ai:checked ~ .toolbar label[for="cat-ai"],
+#cat-mobile:checked ~ .toolbar label[for="cat-mobile"],
+#opp-all:checked ~ .toolbar label[for="opp-all"],
+#opp-internship:checked ~ .toolbar label[for="opp-internship"],
+#opp-job:checked ~ .toolbar label[for="opp-job"],
+#opp-competition:checked ~ .toolbar label[for="opp-competition"],
+#opp-hackathon:checked ~ .toolbar label[for="opp-hackathon"],
+#opp-fellowship:checked ~ .toolbar label[for="opp-fellowship"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+/* Pure CSS Domain Filtering */
+#cat-design:checked ~ #student-grid .student-card:not([data-cat="Design"]),
+#cat-web:checked ~ #student-grid .student-card:not([data-cat="Web"]),
+#cat-ai:checked ~ #student-grid .student-card:not([data-cat="AI"]),
+#cat-mobile:checked ~ #student-grid .student-card:not([data-cat="Mobile"]) {
+  display: none;
+}
+
+/* Pure CSS Type Filtering */
+#opp-internship:checked ~ #opp-list .opp-card:not([data-type="Internship"]),
+#opp-job:checked ~ #opp-list .opp-card:not([data-type="Job"]),
+#opp-competition:checked ~ #opp-list .opp-card:not([data-type="Competition"]),
+#opp-hackathon:checked ~ #opp-list .opp-card:not([data-type="Hackathon"]),
+#opp-fellowship:checked ~ #opp-list .opp-card:not([data-type="Fellowship"]) {
+  display: none;
+}
+
+.tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 8px 0;
+}
+
+.tag {
+  background: #f1f5f9;
+  color: #334155;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+}
+
+.input {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 14px;
+  background: #ffffff;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+}
+
+/* Student Builder Split Layout */
+.builder-layout {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+@media (max-width: 820px) {
+  .builder-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.live-preview-box {
+  position: sticky;
+  top: 16px;
+}
+
+.mini-sheet h2 {
+  margin: 14px 0 6px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 14px;
+  color: #1e3a8a;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.mini-sheet p {
+  font-size: 13px;
+  margin: 4px 0;
+}
+
+/* Resume / Profile View — Pure CSS automatically hides empty fields & empty sections */
+.resume-sheet h2 {
+  margin: 20px 0 8px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 17px;
+  color: var(--accent);
+}
+
+.resume-sheet h1:empty,
+.resume-sheet p:empty,
+.resume-section:has(> p:empty),
+.resume-section:has(> div:empty) {
+  display: none;
+}
+
+.opp-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* PRINT STYLES: @page margin: 0 removes browser timestamp, URL, title & page-number header/footer */
+@media print {
+  @page {
+    size: auto;
+    margin: 0mm;
+  }
+
+  html,
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .container {
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 15mm 18mm !important;
+  }
+
+  .builder-layout {
+    display: block !important;
+  }
+
+  .resume-sheet {
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    position: static !important;
+    box-shadow: none !important;
+  }
+}

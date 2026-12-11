@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Opportunities — Folio Forge</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body data-page="jobs">
+  <header class="topbar">
+    <div class="container nav-row">
+      <div class="brand-group">
+        <a class="brand student-only" href="me.html">Folio Forge</a>
+        <a class="brand recruiter-only" href="discover.html">Folio Forge</a>
+        <span class="role-badge student student-only">Student</span>
+        <span class="role-badge recruiter recruiter-only">Recruiter</span>
+      </div>
+      <nav class="nav-links student-only">
+        <a href="me.html">Resume Builder</a>
+        <a href="profile.html?id=me">Preview &amp; Print Resume</a>
+        <a href="jobs.html" class="active">Opportunities</a>
+      </nav>
+      <nav class="nav-links recruiter-only">
+        <a href="discover.html">Student Resumes</a>
+        <a href="shortlist.html">Shortlisted</a>
+        <a href="jobs.html" class="active">Post &amp; Manage Jobs</a>
+      </nav>
+      <div class="user-bar">
+        <strong id="nav-user-name">User</strong>
+        <a class="btn" href="index.html?logout=1" style="padding: 5px 10px; font-size: 13px;">Log Out</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1 class="student-only">Opportunities</h1>
+    <p class="muted student-only">Browse competitions, internships, jobs, and fellowships.</p>
+
+    <h1 class="recruiter-only">Manage &amp; Post Opportunities</h1>
+    <p class="muted recruiter-only">Publish internships or jobs for students and view active listings.</p>
+
+    <div class="recruiter-only">
+      <details class="card" open style="margin-bottom: 20px;">
+        <summary style="cursor: pointer; font-weight: 600;">+ Post a New Opportunity for Students</summary>
+        <form id="add-opp-form" class="form-grid" style="margin-top: 14px;">
+          <select name="type" class="input" required>
+            <option value="Internship">Internship</option>
+            <option value="Job">Job</option>
+            <option value="Competition">Competition</option>
+            <option value="Hackathon">Hackathon</option>
+            <option value="Fellowship">Fellowship</option>
+          </select>
+          <input name="title" class="input" placeholder="Role / Opportunity title" required>
+          <input name="org" class="input" placeholder="Company / Organization" required>
+          <input name="deadline" class="input" placeholder="Deadline (e.g. 25 Jan)" required>
+          <input name="tags" class="input" placeholder="Required skills (comma separated)" required>
+          <input name="url" type="url" class="input" placeholder="Application URL (https://...)" required>
+          <button type="submit" class="btn primary">Publish Opening</button>
+        </form>
+      </details>
+    </div>
+
+    <!-- Pure HTML & CSS Radio Filters for Opportunity Type -->
+    <div class="filter-scope">
+      <input type="radio" name="opp-filter" id="opp-all" class="css-toggle" checked>
+      <input type="radio" name="opp-filter" id="opp-internship" class="css-toggle">
+      <input type="radio" name="opp-filter" id="opp-job" class="css-toggle">
+      <input type="radio" name="opp-filter" id="opp-competition" class="css-toggle">
+      <input type="radio" name="opp-filter" id="opp-hackathon" class="css-toggle">
+      <input type="radio" name="opp-filter" id="opp-fellowship" class="css-toggle">
+
+      <div class="toolbar">
+        <div class="filter-bar">
+          <label for="opp-all" class="chip">All</label>
+          <label for="opp-internship" class="chip">Internship</label>
+          <label for="opp-job" class="chip">Job</label>
+          <label for="opp-competition" class="chip">Competition</label>
+          <label for="opp-hackathon" class="chip">Hackathon</label>
+          <label for="opp-fellowship" class="chip">Fellowship</label>
+        </div>
+      </div>
+
+      <div id="opp-list" class="stack">
+        <article class="card opp-row opp-card" data-type="Competition">
+          <div>
+            <strong><a href="https://www.sih.gov.in" target="_blank" rel="noopener">Smart India Hackathon (SIH) &#8599;</a></strong>
+            <div class="muted" style="font-size:13px;">Competition &bull; Ministry of Education Innovation Cell &bull; Deadline: 12 Jan</div>
+            <div class="tags"><span class="tag">AI</span><span class="tag">Web</span><span class="tag">Python</span></div>
+          </div>
+          <div class="btn-row">
+            <a class="btn" href="https://www.sih.gov.in" target="_blank" rel="noopener">Official Link</a>
+            <label class="btn check-btn student-only"><input type="checkbox"><span class="off">Mark Applied</span><span class="on">Applied &#10003;</span></label>
+          </div>
+        </article>
+
+        <article class="card opp-row opp-card" data-type="Internship">
+          <div>
+            <strong><a href="https://ai4bharat.iitm.ac.in" target="_blank" rel="noopener">AI4Bharat Research Internship &#8599;</a></strong>
+            <div class="muted" style="font-size:13px;">Internship &bull; AI4Bharat, IIT Madras &bull; Deadline: 20 Dec</div>
+            <div class="tags"><span class="tag">Python</span><span class="tag">PyTorch</span><span class="tag">Statistics</span></div>
+          </div>
+          <div class="btn-row">
+            <a class="btn" href="https://ai4bharat.iitm.ac.in" target="_blank" rel="noopener">Official Link</a>
+            <label class="btn check-btn student-only"><input type="checkbox"><span class="off">Mark Applied</span><span class="on">Applied &#10003;</span></label>
+          </div>
+        </article>
+
+        <article class="card opp-row opp-card" data-type="Hackathon">
+          <div>
+            <strong><a href="https://summerofcode.withgoogle.com" target="_blank" rel="noopener">Google Summer of Code (GSoC) &#8599;</a></strong>
+            <div class="muted" style="font-size:13px;">Hackathon &bull; Google Open Source &bull; Deadline: 02 Apr</div>
+            <div class="tags"><span class="tag">JavaScript</span><span class="tag">Python</span><span class="tag">C++</span></div>
+          </div>
+          <div class="btn-row">
+            <a class="btn" href="https://summerofcode.withgoogle.com" target="_blank" rel="noopener">Official Link</a>
+            <label class="btn check-btn student-only"><input type="checkbox"><span class="off">Mark Applied</span><span class="on">Applied &#10003;</span></label>
+          </div>
+        </article>
+
+        <article class="card opp-row opp-card" data-type="Internship">
+          <div>
+            <strong><a href="https://careers.microsoft.com" target="_blank" rel="noopener">Software Engineering &amp; Explore Internship &#8599;</a></strong>
+            <div class="muted" style="font-size:13px;">Internship &bull; Microsoft &bull; Deadline: 30 Dec</div>
+            <div class="tags"><span class="tag">React</span><span class="tag">JavaScript</span><span class="tag">C++</span></div>
+          </div>
+          <div class="btn-row">
+            <a class="btn" href="https://careers.microsoft.com" target="_blank" rel="noopener">Official Link</a>
+            <label class="btn check-btn student-only"><input type="checkbox"><span class="off">Mark Applied</span><span class="on">Applied &#10003;</span></label>
+          </div>
+        </article>
+
+        <article class="card opp-row opp-card" data-type="Competition">
+          <div>
+            <strong><a href="https://www.adobe.com/in/careers.html" target="_blank" rel="noopener">Adobe India Design &amp; Product Challenge &#8599;</a></strong>
+            <div class="muted" style="font-size:13px;">Competition &bull; Adobe &bull; Deadline: 05 Jan</div>
+            <div class="tags"><span class="tag">Figma</span><span class="tag">UI Motion</span><span class="tag">User Research</span></div>
+          </div>
+          <div class="btn-row">
+            <a class="btn" href="https://www.adobe.com/in/careers.html" target="_blank" rel="noopener">Official Link</a>
+            <label class="btn check-btn student-only"><input type="checkbox"><span class="off">Mark Applied</span><span class="on">Applied &#10003;</span></label>
+          </div>
+        </article>
+
+        <article class="card opp-row opp-card" data-type="Job">
+          <div>
+            <strong><a href="https://zerodha.com/careers" target="_blank" rel="noopener">Full-Stack &amp; Data Engineering Roles &#8599;</a></strong>
+            <div class="muted" style="font-size:13px;">Job &bull; Zerodha &bull; Deadline: 18 Jan</div>
+            <div class="tags"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">JavaScript</span></div>
+          </div>
+          <div class="btn-row">
+            <a class="btn" href="https://zerodha.com/careers" target="_blank" rel="noopener">Official Link</a>
+            <label class="btn check-btn student-only"><input type="checkbox"><span class="off">Mark Applied</span><span class="on">Applied &#10003;</span></label>
+          </div>
+        </article>
+
+        <article class="card opp-row opp-card" data-type="Fellowship">
+          <div>
+            <strong><a href="https://www.pmrf.in" target="_blank" rel="noopener">Prime Minister's Research Fellowship (PMRF) &#8599;</a></strong>
+            <div class="muted" style="font-size:13px;">Fellowship &bull; Ministry of Education, Govt. of India &bull; Deadline: 15 Feb</div>
+            <div class="tags"><span class="tag">Python</span><span class="tag">Statistics</span><span class="tag">PyTorch</span></div>
+          </div>
+          <div class="btn-row">
+            <a class="btn" href="https://www.pmrf.in" target="_blank" rel="noopener">Official Link</a>
+            <label class="btn check-btn student-only"><input type="checkbox"><span class="off">Mark Applied</span><span class="on">Applied &#10003;</span></label>
+          </div>
+        </article>
+
+        <article class="card opp-row opp-card" data-type="Job">
+          <div>
+            <strong><a href="https://www.atlassian.com/company/careers" target="_blank" rel="noopener">Graduate &amp; Mobile Software Engineer &#8599;</a></strong>
+            <div class="muted" style="font-size:13px;">Job &bull; Atlassian &bull; Deadline: 10 Jan</div>
+            <div class="tags"><span class="tag">Kotlin</span><span class="tag">React</span><span class="tag">Testing</span></div>
+          </div>
+          <div class="btn-row">
+            <a class="btn" href="https://www.atlassian.com/company/careers" target="_blank" rel="noopener">Official Link</a>
+            <label class="btn check-btn student-only"><input type="checkbox"><span class="off">Mark Applied</span><span class="on">Applied &#10003;</span></label>
+          </div>
+        </article>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

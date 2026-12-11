@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Student Resume Builder — Folio Forge</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body data-page="me" class="theme-student">
+  <header class="topbar no-print">
+    <div class="container nav-row">
+      <div class="brand-group">
+        <a class="brand" href="me.html">Folio Forge</a>
+        <span class="role-badge student">Student</span>
+      </div>
+      <nav class="nav-links">
+        <a href="me.html" class="active">Resume Builder</a>
+        <a href="profile.html?id=me">Preview &amp; Print Resume</a>
+        <a href="jobs.html">Opportunities</a>
+      </nav>
+      <div class="user-bar">
+        <strong id="nav-user-name">Student</strong>
+        <a class="btn" href="index.html?logout=1" style="padding: 5px 10px; font-size: 13px;">Log Out</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="section-head no-print">
+      <div>
+        <h1>My Resume Builder</h1>
+        <p class="muted">Only the fields you fill in will appear on your resume and printed PDF.</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn primary" href="profile.html?id=me">Open Full Resume &amp; Print PDF</a>
+        <button type="button" class="btn" id="clear-profile-btn">Reset Form</button>
+      </div>
+    </div>
+
+    <div class="builder-layout">
+      <form id="profile-form" class="card stack no-print">
+        <h3>1. Header &amp; Contact</h3>
+        <div class="form-grid">
+          <label>Full Name
+            <input name="name" class="input" placeholder="e.g. Ananya Verma" required>
+          </label>
+          <label>Target Role / Headline
+            <input name="head" class="input" placeholder="e.g. Frontend & UI Developer">
+          </label>
+          <label>College / University
+            <input name="org" class="input" placeholder="e.g. IIIT Lucknow">
+          </label>
+          <label>Domain Category
+            <select name="cat" class="input">
+              <option value="Web">Web</option>
+              <option value="Design">Design</option>
+              <option value="AI">AI</option>
+              <option value="Mobile">Mobile</option>
+            </select>
+          </label>
+          <label>Location
+            <input name="location" class="input" placeholder="e.g. Lucknow, India">
+          </label>
+          <label>Email
+            <input name="email" type="email" class="input" placeholder="you@college.edu">
+          </label>
+          <label>GitHub / Portfolio Link
+            <input name="website" class="input" placeholder="github.com/username">
+          </label>
+        </div>
+
+        <h3>2. Professional Summary <small class="muted" style="font-weight:400;">(Optional)</small></h3>
+        <label>Summary
+          <textarea name="bio" rows="3" class="input" placeholder="Leave blank to omit Summary from your resume"></textarea>
+        </label>
+
+        <h3>3. Skills <small class="muted" style="font-weight:400;">(Optional)</small></h3>
+        <label>Skills (comma separated)
+          <input name="skills" class="input" placeholder="e.g. HTML, CSS, JavaScript, React, Python">
+        </label>
+
+        <h3>4. Projects <small class="muted" style="font-weight:400;">(Optional)</small></h3>
+        <div class="form-grid">
+          <label>Project 1 Title
+            <input name="proj1Title" class="input" placeholder="e.g. Campus Pulse">
+          </label>
+          <label>Project 1 Link
+            <input name="proj1Link" class="input" placeholder="https://github.com/...">
+          </label>
+        </div>
+        <label>Project 1 Description
+          <input name="proj1Desc" class="input" placeholder="What problem did it solve and what was the outcome?">
+        </label>
+
+        <div class="form-grid" style="margin-top: 6px;">
+          <label>Project 2 Title
+            <input name="proj2Title" class="input" placeholder="e.g. Budget Tracker">
+          </label>
+          <label>Project 2 Link
+            <input name="proj2Link" class="input" placeholder="https://github.com/...">
+          </label>
+        </div>
+        <label>Project 2 Description
+          <input name="proj2Desc" class="input" placeholder="Key technologies used and outcome">
+        </label>
+
+        <h3>5. Experience &amp; Education <small class="muted" style="font-weight:400;">(Optional)</small></h3>
+        <label>Experience / Internships
+          <textarea name="exp" rows="2" class="input" placeholder="Leave blank if none — empty sections will not appear on your resume"></textarea>
+        </label>
+        <label>Education
+          <input name="edu" class="input" placeholder="e.g. B.Tech in Computer Science — IIIT Lucknow (2022 – 2026)">
+        </label>
+
+        <div class="btn-row">
+          <button type="submit" class="btn primary">Save Resume</button>
+          <span id="save-status" class="muted"></span>
+        </div>
+      </form>
+
+      <!-- Static HTML Resume Structure: CSS :has(:empty) automatically hides empty sections! -->
+      <aside class="card live-preview-box resume-sheet">
+        <div class="section-head no-print" style="margin-bottom: 10px;">
+          <span class="role-badge student">Live Resume Preview</span>
+          <a href="profile.html?id=me" style="font-size: 13px; text-decoration: underline;">Print View &rarr;</a>
+        </div>
+        <div id="live-resume-preview" class="mini-sheet">
+          <h1 id="pv-name" style="margin:0;"></h1>
+          <p id="pv-head" style="margin:4px 0 8px; font-weight:500;"></p>
+          <p id="pv-contact" class="muted" style="margin:0; font-size:14px;"></p>
+
+          <section class="resume-section">
+            <h2>Summary</h2>
+            <p id="pv-bio"></p>
+          </section>
+
+          <section class="resume-section">
+            <h2>Skills</h2>
+            <div id="pv-skills" class="tags"></div>
+          </section>
+
+          <section class="resume-section">
+            <h2>Projects</h2>
+            <div id="pv-projects" class="stack"></div>
+          </section>
+
+          <section class="resume-section">
+            <h2>Experience</h2>
+            <p id="pv-exp"></p>
+          </section>
+
+          <section class="resume-section">
+            <h2>Education</h2>
+            <p id="pv-edu"></p>
+          </section>
+        </div>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

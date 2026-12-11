@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Resume — Folio Forge</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body data-page="profile">
+  <header class="topbar no-print">
+    <div class="container nav-row">
+      <div class="brand-group">
+        <a class="brand student-only" href="me.html">Folio Forge</a>
+        <a class="brand recruiter-only" href="discover.html">Folio Forge</a>
+        <span class="role-badge student student-only">Student</span>
+        <span class="role-badge recruiter recruiter-only">Recruiter</span>
+      </div>
+      <nav class="nav-links student-only">
+        <a href="me.html">Resume Builder</a>
+        <a href="profile.html?id=me" class="active">Preview &amp; Print Resume</a>
+        <a href="jobs.html">Opportunities</a>
+      </nav>
+      <nav class="nav-links recruiter-only">
+        <a href="discover.html" class="active">Student Resumes</a>
+        <a href="shortlist.html">Shortlisted</a>
+        <a href="jobs.html">Post &amp; Manage Jobs</a>
+      </nav>
+      <div class="user-bar">
+        <strong id="nav-user-name">User</strong>
+        <a class="btn" href="index.html?logout=1" style="padding: 5px 10px; font-size: 13px;">Log Out</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="btn-row no-print" style="margin-bottom: 16px;">
+      <a class="btn student-only" href="me.html">&larr; Edit Resume</a>
+      <a class="btn recruiter-only" href="discover.html">&larr; Back to Student Resumes</a>
+      <button type="button" class="btn primary" onclick="window.print()">Print / Save Resume as PDF</button>
+    </div>
+
+    <!-- Student's Own Custom Resume (empty fields are hidden automatically via CSS :has(:empty)) -->
+    <article id="res-me" class="card resume-sheet resume-doc" hidden>
+      <h1 id="pv-name" style="margin:0;"></h1>
+      <p id="pv-head" style="margin:4px 0 8px; font-weight:500;"></p>
+      <p id="pv-contact" class="muted" style="margin:0; font-size:14px;"></p>
+
+      <section class="resume-section">
+        <h2>Summary</h2>
+        <p id="pv-bio"></p>
+      </section>
+
+      <section class="resume-section">
+        <h2>Skills</h2>
+        <div id="pv-skills" class="tags"></div>
+      </section>
+
+      <section class="resume-section">
+        <h2>Projects</h2>
+        <div id="pv-projects" class="stack"></div>
+      </section>
+
+      <section class="resume-section">
+        <h2>Experience</h2>
+        <p id="pv-exp"></p>
+      </section>
+
+      <section class="resume-section">
+        <h2>Education</h2>
+        <p id="pv-edu"></p>
+      </section>
+    </article>
+
+    <!-- Static HTML Sample Student Resumes -->
+    <article id="res-p1" class="card resume-sheet resume-doc" hidden>
+      <h1 style="margin:0;">Riya Sharma</h1>
+      <p style="margin:4px 0 8px; font-weight:500;">Product designer who prototypes in code</p>
+      <p class="muted" style="margin:0; font-size:14px;">IIIT Lucknow &bull; Lucknow, India &bull; riya.sharma@iiitl.ac.in &bull; github.com/riyasharma</p>
+      <section class="resume-section">
+        <h2>Summary</h2>
+        <p>Final-year B.Tech student specializing in human-computer interaction, design systems, and interactive front-end prototyping.</p>
+      </section>
+      <section class="resume-section">
+        <h2>Skills</h2>
+        <div class="tags"><span class="tag">Figma (Expert)</span><span class="tag">UI Motion (Expert)</span><span class="tag">React (Beginner)</span><span class="tag">User Research (Intermediate)</span></div>
+      </section>
+      <section class="resume-section">
+        <h2>Projects</h2>
+        <div class="stack">
+          <div><strong>Metro Wayfinder</strong><p style="margin:4px 0;">Redesigned a metro navigation app. Cut task completion time by 40% in usability tests with 25 riders.</p><span class="muted" style="font-size:13px;">https://github.com/riyasharma/metro-wayfinder</span></div>
+          <div><strong>Campus Pulse</strong><p style="margin:4px 0;">Campus event discovery platform with live RSVP feeds. 1,200 students signed up in the first week.</p><span class="muted" style="font-size:13px;">https://github.com/riyasharma/campus-pulse</span></div>
+        </div>
+      </section>
+      <section class="resume-section">
+        <h2>Experience</h2>
+        <p>Product Design Intern — Kiteworks Studio (May 2025 – Jul 2025): Built modular Figma component tokens and interactive React prototypes.</p>
+      </section>
+      <section class="resume-section">
+        <h2>Education</h2>
+        <p>B.Tech in Computer Science &amp; Design — IIIT Lucknow (2022 – 2026 &bull; CGPA: 9.1 / 10)</p>
+      </section>
+    </article>
+
+    <article id="res-p2" class="card resume-sheet resume-doc" hidden>
+      <h1 style="margin:0;">Arjun Mehta</h1>
+      <p style="margin:4px 0 8px; font-weight:500;">Builds ML tools that explain themselves</p>
+      <p class="muted" style="margin:0; font-size:14px;">IIIT Lucknow &bull; Lucknow, India &bull; arjun.mehta@iiitl.ac.in &bull; github.com/arjunmehta</p>
+      <section class="resume-section">
+        <h2>Summary</h2>
+        <p>Machine learning researcher focused on computer vision, interpretable AI models, and edge deployment for agriculture and healthcare.</p>
+      </section>
+      <section class="resume-section">
+        <h2>Skills</h2>
+        <div class="tags"><span class="tag">Python (Expert)</span><span class="tag">PyTorch (Intermediate)</span><span class="tag">Data Viz (Intermediate)</span><span class="tag">SQL (Intermediate)</span></div>
+      </section>
+      <section class="resume-section">
+        <h2>Projects</h2>
+        <div class="stack">
+          <div><strong>CropSense</strong><p style="margin:4px 0;">On-device leaf disease classifier achieving 93% accuracy across 5 staple crops.</p><span class="muted" style="font-size:13px;">https://github.com/arjunmehta/cropsense</span></div>
+          <div><strong>Explainer Lab</strong><p style="margin:4px 0;">Interactive SHAP &amp; Grad-CAM dashboard showing why a neural model made each prediction.</p><span class="muted" style="font-size:13px;">https://github.com/arjunmehta/explainer-lab</span></div>
+        </div>
+      </section>
+      <section class="resume-section">
+        <h2>Experience</h2>
+        <p>Undergraduate Vision Research Intern — IIIT Vision Lab (Jan 2025 – Dec 2025): Trained lightweight vision transformers on agricultural datasets.</p>
+      </section>
+      <section class="resume-section">
+        <h2>Education</h2>
+        <p>B.Tech in Artificial Intelligence — IIIT Lucknow (2022 – 2026 &bull; CGPA: 9.3 / 10)</p>
+      </section>
+    </article>
+
+    <article id="res-p3" class="card resume-sheet resume-doc" hidden>
+      <h1 style="margin:0;">Sana Qureshi</h1>
+      <p style="margin:4px 0 8px; font-weight:500;">Full-stack developer who loves tiny, fast sites</p>
+      <p class="muted" style="margin:0; font-size:14px;">IIIT Lucknow &bull; Lucknow, India &bull; sana.qureshi@iiitl.ac.in &bull; github.com/sanaqureshi</p>
+      <section class="resume-section">
+        <h2>Summary</h2>
+        <p>Full-stack software engineer building resilient web applications, real-time messaging backends, and zero-bloat user interfaces.</p>
+      </section>
+      <section class="resume-section">
+        <h2>Skills</h2>
+        <div class="tags"><span class="tag">JavaScript (Expert)</span><span class="tag">Node.js (Intermediate)</span><span class="tag">CSS (Expert)</span><span class="tag">MySQL (Beginner)</span></div>
+      </section>
+      <section class="resume-section">
+        <h2>Projects</h2>
+        <div class="stack">
+          <div><strong>Thrift Hub</strong><p style="margin:4px 0;">Peer-to-peer campus resale marketplace with instant WebSocket chat and seller ratings.</p><span class="muted" style="font-size:13px;">https://github.com/sanaqureshi/thrift-hub</span></div>
+          <div><strong>Notes Relay</strong><p style="margin:4px 0;">Collaborative lecture notes index with sub-50ms full-text search.</p><span class="muted" style="font-size:13px;">https://github.com/sanaqureshi/notes-relay</span></div>
+        </div>
+      </section>
+      <section class="resume-section">
+        <h2>Experience</h2>
+        <p>Full-Stack Engineering Intern — StackPulse Labs (Jun 2025 – Aug 2025): Reduced API latency by 38% and built CI checks for Node.js services.</p>
+      </section>
+      <section class="resume-section">
+        <h2>Education</h2>
+        <p>B.Tech in Information Technology — IIIT Lucknow (2022 – 2026 &bull; CGPA: 8.9 / 10)</p>
+      </section>
+    </article>
+
+    <article id="res-p4" class="card resume-sheet resume-doc" hidden>
+      <h1 style="margin:0;">Dev Patel</h1>
+      <p style="margin:4px 0 8px; font-weight:500;">Android developer focused on performance</p>
+      <p class="muted" style="margin:0; font-size:14px;">NIT Trichy &bull; Tiruchirappalli, India &bull; dev.patel@nitt.edu &bull; github.com/devpatel</p>
+      <section class="resume-section">
+        <h2>Summary</h2>
+        <p>Mobile software developer specializing in Kotlin, Jetpack Compose, offline-first sync architectures, and low-memory optimization.</p>
+      </section>
+      <section class="resume-section">
+        <h2>Skills</h2>
+        <div class="tags"><span class="tag">Kotlin (Expert)</span><span class="tag">Flutter (Intermediate)</span><span class="tag">Firebase (Intermediate)</span><span class="tag">Testing (Beginner)</span></div>
+      </section>
+      <section class="resume-section">
+        <h2>Projects</h2>
+        <div class="stack">
+          <div><strong>RideShare Lite</strong><p style="margin:4px 0;">Campus carpool Android app engineered to run smoothly at 60fps on 2GB RAM phones.</p><span class="muted" style="font-size:13px;">https://github.com/devpatel/rideshare-lite</span></div>
+          <div><strong>MedMinder</strong><p style="margin:4px 0;">Medication schedule and prescription reminder app with encrypted offline storage.</p><span class="muted" style="font-size:13px;">https://github.com/devpatel/medminder</span></div>
+        </div>
+      </section>
+      <section class="resume-section">
+        <h2>Experience</h2>
+        <p>Android Developer Intern — MoveSwift Mobility (May 2025 – Jul 2025): Cut cold app startup time by 32% and wrote Espresso UI tests.</p>
+      </section>
+      <section class="resume-section">
+        <h2>Education</h2>
+        <p>B.Tech in Computer Science &amp; Engineering — NIT Trichy (2022 – 2026 &bull; CGPA: 8.8 / 10)</p>
+      </section>
+    </article>
+
+    <article id="res-p5" class="card resume-sheet resume-doc" hidden>
+      <h1 style="margin:0;">Ishita Rao</h1>
+      <p style="margin:4px 0 8px; font-weight:500;">Turns messy data into stories people act on</p>
+      <p class="muted" style="margin:0; font-size:14px;">BITS Pilani &bull; Pilani, India &bull; ishita.rao@pilani.bits-pilani.ac.in &bull; github.com/ishitarao</p>
+      <section class="resume-section">
+        <h2>Summary</h2>
+        <p>Data scientist and quantitative analyst turning public policy and financial telemetry into clear, actionable visual narratives.</p>
+      </section>
+      <section class="resume-section">
+        <h2>Skills</h2>
+        <div class="tags"><span class="tag">Pandas (Expert)</span><span class="tag">Tableau (Expert)</span><span class="tag">Statistics (Expert)</span><span class="tag">Python (Expert)</span></div>
+      </section>
+      <section class="resume-section">
+        <h2>Projects</h2>
+        <div class="stack">
+          <div><strong>Air Quality Atlas</strong><p style="margin:4px 0;">Interactive geospatial dashboard tracking PM2.5 trends across 40 Indian cities.</p><span class="muted" style="font-size:13px;">https://github.com/ishitarao/air-quality-atlas</span></div>
+          <div><strong>Budget Whisperer</strong><p style="margin:4px 0;">Personal cash-flow forecasting model for students with behavioral spending nudges.</p><span class="muted" style="font-size:13px;">https://github.com/ishitarao/budget-whisperer</span></div>
+        </div>
+      </section>
+      <section class="resume-section">
+        <h2>Experience</h2>
+        <p>Data Analytics Intern — FinSight Capital (Jan 2025 – Jun 2025): Automated daily risk cohort reporting in Python and Tableau.</p>
+      </section>
+      <section class="resume-section">
+        <h2>Education</h2>
+        <p>B.E. in Computer Science &amp; Economics — BITS Pilani (2022 – 2026 &bull; CGPA: 9.4 / 10)</p>
+      </section>
+    </article>
+
+    <article id="res-p6" class="card resume-sheet resume-doc" hidden>
+      <h1 style="margin:0;">Kabir Singh</h1>
+      <p style="margin:4px 0 8px; font-weight:500;">Game and graphics programmer</p>
+      <p class="muted" style="margin:0; font-size:14px;">IIIT Hyderabad &bull; Hyderabad, India &bull; kabir.singh@students.iiit.ac.in &bull; github.com/kabirsingh</p>
+      <section class="resume-section">
+        <h2>Summary</h2>
+        <p>Real-time rendering and systems programmer exploring WebGL shaders, rigid-body physics engines, and interactive browser graphics.</p>
+      </section>
+      <section class="resume-section">
+        <h2>Skills</h2>
+        <div class="tags"><span class="tag">Three.js (Expert)</span><span class="tag">C++ (Expert)</span><span class="tag">GLSL (Beginner)</span><span class="tag">JavaScript (Intermediate)</span></div>
+      </section>
+      <section class="resume-section">
+        <h2>Projects</h2>
+        <div class="stack">
+          <div><strong>Orbit Runner</strong><p style="margin:4px 0;">Browser-based orbital mechanics game with custom 60fps rigid-body physics.</p><span class="muted" style="font-size:13px;">https://github.com/kabirsingh/orbit-runner</span></div>
+          <div><strong>Shader Garden</strong><p style="margin:4px 0;">Interactive gallery of procedural GLSL fragment shaders with live uniform controls.</p><span class="muted" style="font-size:13px;">https://github.com/kabirsingh/shader-garden</span></div>
+        </div>
+      </section>
+      <section class="resume-section">
+        <h2>Experience</h2>
+        <p>Graphics Engineering Intern — PixelForge Interactive (May 2025 – Jul 2025): Optimized WebGL draw calls and post-processing pipelines.</p>
+      </section>
+      <section class="resume-section">
+        <h2>Education</h2>
+        <p>B.Tech in Computer Science — IIIT Hyderabad (2022 – 2026 &bull; CGPA: 9.0 / 10)</p>
+      </section>
+    </article>
+  </main>
+</body>
+</html>

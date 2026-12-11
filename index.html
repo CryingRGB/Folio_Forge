@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Folio Forge — Login / Sign Up</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body data-page="auth">
+  <header class="topbar">
+    <div class="container nav-row">
+      <a class="brand" href="index.html">Folio Forge</a>
+      <span class="muted" style="font-size: 14px;">Student Resume Builder &amp; Recruiter Portal</span>
+    </div>
+  </header>
+
+  <main class="container auth-wrap">
+    <section class="auth-intro">
+      <h1>One platform, two dedicated workspaces.</h1>
+      <p class="muted">Select whether you are a Student or a Recruiter. Students get a clean resume builder and PDF exporter; recruiters get direct access to browse and shortlist student resumes.</p>
+      <div class="role-compare">
+        <div class="card student-border">
+          <span class="role-badge student">Student Workspace</span>
+          <p class="muted" style="margin: 8px 0 0; font-size: 14px;">Build your resume, add projects &amp; skills, preview live, print to PDF, and track internships.</p>
+        </div>
+        <div class="card recruiter-border">
+          <span class="role-badge recruiter">Recruiter Workspace</span>
+          <p class="muted" style="margin: 8px 0 0; font-size: 14px;">Browse student resumes, filter by domain or skills, shortlist candidates, and post openings.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card auth-card">
+      <!-- Pure HTML & CSS Radio Tabs -->
+      <input type="radio" name="auth-mode" id="mode-login" class="css-toggle" checked>
+      <input type="radio" name="auth-mode" id="mode-signup" class="css-toggle">
+
+      <div class="tab-row">
+        <label for="mode-login" class="tab-btn">Log In</label>
+        <label for="mode-signup" class="tab-btn">Sign Up</label>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <form id="login-form" class="auth-panel stack">
+        <div class="role-picker">
+          <label class="role-option">
+            <input type="radio" name="role" value="student" checked>
+            <span><strong>Student</strong><small>Build my resume</small></span>
+          </label>
+          <label class="role-option">
+            <input type="radio" name="role" value="recruiter">
+            <span><strong>Recruiter</strong><small>View student resumes</small></span>
+          </label>
+        </div>
+
+        <label>Email
+          <input type="email" name="email" class="input" placeholder="you@example.com" required>
+        </label>
+        <label>Password
+          <input type="password" name="password" class="input" placeholder="Enter password" required>
+        </label>
+
+        <button type="submit" class="btn primary full">Log In</button>
+      </form>
+
+      <!-- SIGNUP FORM -->
+      <form id="signup-form" class="auth-panel stack">
+        <div class="role-picker">
+          <label class="role-option">
+            <input type="radio" name="role" value="student" checked>
+            <span><strong>Student</strong><small>Build my resume</small></span>
+          </label>
+          <label class="role-option">
+            <input type="radio" name="role" value="recruiter">
+            <span><strong>Recruiter</strong><small>View student resumes</small></span>
+          </label>
+        </div>
+
+        <label>Full Name
+          <input type="text" name="name" class="input" placeholder="e.g. Ananya Verma" required>
+        </label>
+
+        <!-- Pure CSS College vs Company label swap -->
+        <label>
+          <span class="org-student">College / University</span>
+          <span class="org-recruiter">Company / Organization</span>
+          <input type="text" name="org" class="input" placeholder="e.g. IIIT Lucknow" required>
+        </label>
+
+        <label>Email
+          <input type="email" name="email" class="input" placeholder="you@example.com" required>
+        </label>
+        <label>Password
+          <input type="password" name="password" class="input" placeholder="Create a password" required>
+        </label>
+
+        <button type="submit" class="btn primary full">Create Account</button>
+      </form>
+
+      <!-- Pure HTML Demo Links -->
+      <div class="demo-box">
+        <span class="muted" style="font-size: 13px;">Quick Demo Access:</span>
+        <div class="btn-row" style="margin-top: 8px;">
+          <a class="btn" href="me.html?demo=student">Enter as Student</a>
+          <a class="btn" href="discover.html?demo=recruiter">Enter as Recruiter</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

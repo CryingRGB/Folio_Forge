@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Shortlisted Candidates — Folio Forge</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body data-page="shortlist" class="theme-recruiter">
+  <header class="topbar">
+    <div class="container nav-row">
+      <div class="brand-group">
+        <a class="brand" href="discover.html">Folio Forge</a>
+        <span class="role-badge recruiter">Recruiter</span>
+      </div>
+      <nav class="nav-links">
+        <a href="discover.html">Student Resumes</a>
+        <a href="shortlist.html" class="active">Shortlisted</a>
+        <a href="jobs.html">Post &amp; Manage Jobs</a>
+      </nav>
+      <div class="user-bar">
+        <strong id="nav-user-name">Recruiter</strong>
+        <a class="btn" href="index.html?logout=1" style="padding: 5px 10px; font-size: 13px;">Log Out</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="section-head">
+      <div>
+        <h1>Shortlisted Candidates</h1>
+        <p class="muted">Students you have saved for review or outreach.</p>
+      </div>
+      <a class="btn" href="discover.html">&larr; Browse All Student Resumes</a>
+    </div>
+
+    <div id="shortlist-grid" class="stack">
+      <div id="sl-empty" class="card muted">No candidates shortlisted yet. Open <strong>Student Resumes</strong> to shortlist profiles.</div>
+
+      <article class="card opp-row sl-item" data-id="p1" hidden>
+        <div>
+          <strong>Riya Sharma</strong> <span class="tag">Design</span>
+          <div class="muted" style="font-size:13px;">Product designer who prototypes in code &bull; IIIT Lucknow</div>
+        </div>
+        <div class="btn-row">
+          <a class="btn primary" href="profile.html?id=p1">Open Resume</a>
+          <a class="btn" href="mailto:riya.sharma@iiitl.ac.in">Email</a>
+          <button type="button" class="btn" data-remove="p1">Remove</button>
+        </div>
+      </article>
+
+      <article class="card opp-row sl-item" data-id="p2" hidden>
+        <div>
+          <strong>Arjun Mehta</strong> <span class="tag">AI</span>
+          <div class="muted" style="font-size:13px;">Builds ML tools that explain themselves &bull; IIIT Lucknow</div>
+        </div>
+        <div class="btn-row">
+          <a class="btn primary" href="profile.html?id=p2">Open Resume</a>
+          <a class="btn" href="mailto:arjun.mehta@iiitl.ac.in">Email</a>
+          <button type="button" class="btn" data-remove="p2">Remove</button>
+        </div>
+      </article>
+
+      <article class="card opp-row sl-item" data-id="p3" hidden>
+        <div>
+          <strong>Sana Qureshi</strong> <span class="tag">Web</span>
+          <div class="muted" style="font-size:13px;">Full-stack developer who loves tiny, fast sites &bull; IIIT Lucknow</div>
+        </div>
+        <div class="btn-row">
+          <a class="btn primary" href="profile.html?id=p3">Open Resume</a>
+          <a class="btn" href="mailto:sana.qureshi@iiitl.ac.in">Email</a>
+          <button type="button" class="btn" data-remove="p3">Remove</button>
+        </div>
+      </article>
+
+      <article class="card opp-row sl-item" data-id="p4" hidden>
+        <div>
+          <strong>Dev Patel</strong> <span class="tag">Mobile</span>
+          <div class="muted" style="font-size:13px;">Android developer focused on performance &bull; NIT Trichy</div>
+        </div>
+        <div class="btn-row">
+          <a class="btn primary" href="profile.html?id=p4">Open Resume</a>
+          <a class="btn" href="mailto:dev.patel@nitt.edu">Email</a>
+          <button type="button" class="btn" data-remove="p4">Remove</button>
+        </div>
+      </article>
+
+      <article class="card opp-row sl-item" data-id="p5" hidden>
+        <div>
+          <strong>Ishita Rao</strong> <span class="tag">AI</span>
+          <div class="muted" style="font-size:13px;">Turns messy data into stories people act on &bull; BITS Pilani</div>
+        </div>
+        <div class="btn-row">
+          <a class="btn primary" href="profile.html?id=p5">Open Resume</a>
+          <a class="btn" href="mailto:ishita.rao@pilani.bits-pilani.ac.in">Email</a>
+          <button type="button" class="btn" data-remove="p5">Remove</button>
+        </div>
+      </article>
+
+      <article class="card opp-row sl-item" data-id="p6" hidden>
+        <div>
+          <strong>Kabir Singh</strong> <span class="tag">Web</span>
+          <div class="muted" style="font-size:13px;">Game and graphics programmer &bull; IIIT Hyderabad</div>
+        </div>
+        <div class="btn-row">
+          <a class="btn primary" href="profile.html?id=p6">Open Resume</a>
+          <a class="btn" href="mailto:kabir.singh@students.iiit.ac.in">Email</a>
+          <button type="button" class="btn" data-remove="p6">Remove</button>
+        </div>
+      </article>
+    </div>
+  </main>
+</body>
+</html>

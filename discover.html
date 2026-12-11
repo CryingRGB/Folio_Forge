@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Student Resumes — Recruiter Portal — Folio Forge</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body data-page="discover" class="theme-recruiter">
+  <header class="topbar">
+    <div class="container nav-row">
+      <div class="brand-group">
+        <a class="brand" href="discover.html">Folio Forge</a>
+        <span class="role-badge recruiter">Recruiter</span>
+      </div>
+      <nav class="nav-links">
+        <a href="discover.html" class="active">Student Resumes</a>
+        <a href="shortlist.html">Shortlisted</a>
+        <a href="jobs.html">Post &amp; Manage Jobs</a>
+      </nav>
+      <div class="user-bar">
+        <strong id="nav-user-name">Recruiter</strong>
+        <a class="btn" href="index.html?logout=1" style="padding: 5px 10px; font-size: 13px;">Log Out</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="section-head">
+      <div>
+        <h1>Student Resumes</h1>
+        <p class="muted">Inspect student resumes, filter by domain or skills, and shortlist candidates.</p>
+      </div>
+      <a class="btn primary" href="shortlist.html">View Shortlisted</a>
+    </div>
+
+    <!-- Pure HTML & CSS Radio Domain Filters -->
+    <div class="filter-scope">
+      <input type="radio" name="cat-filter" id="cat-all" class="css-toggle" checked>
+      <input type="radio" name="cat-filter" id="cat-design" class="css-toggle">
+      <input type="radio" name="cat-filter" id="cat-web" class="css-toggle">
+      <input type="radio" name="cat-filter" id="cat-ai" class="css-toggle">
+      <input type="radio" name="cat-filter" id="cat-mobile" class="css-toggle">
+
+      <div class="toolbar">
+        <input type="search" id="search-input" class="input" placeholder="Search student name, skill (e.g. Figma, Python, React), or college...">
+        <div class="filter-bar">
+          <label for="cat-all" class="chip">All Domains</label>
+          <label for="cat-design" class="chip">Design</label>
+          <label for="cat-web" class="chip">Web</label>
+          <label for="cat-ai" class="chip">AI</label>
+          <label for="cat-mobile" class="chip">Mobile</label>
+        </div>
+      </div>
+
+      <div id="student-grid" class="grid-2">
+        <article class="card stack student-card" data-cat="Design" data-id="p1">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <strong style="font-size:16px;">Riya Sharma</strong>
+              <span class="tag">Design</span>
+            </div>
+            <div class="muted" style="font-size:13px;">IIIT Lucknow &bull; Lucknow, India</div>
+          </div>
+          <p style="margin:0; font-size:14px; font-weight:500;">Product designer who prototypes in code</p>
+          <p class="muted" style="margin:0; font-size:13px;">Final-year B.Tech student specializing in human-computer interaction, design systems, and front-end prototyping.</p>
+          <div class="tags">
+            <span class="tag">Figma (Expert)</span>
+            <span class="tag">UI Motion (Expert)</span>
+            <span class="tag">React (Beginner)</span>
+            <span class="tag">User Research</span>
+          </div>
+          <div class="btn-row" style="margin-top:auto;">
+            <a class="btn primary" href="profile.html?id=p1">View Full Resume</a>
+            <label class="btn check-btn"><input type="checkbox" data-sl="p1"><span class="off">Shortlist</span><span class="on">Shortlisted &#10003;</span></label>
+          </div>
+        </article>
+
+        <article class="card stack student-card" data-cat="AI" data-id="p2">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <strong style="font-size:16px;">Arjun Mehta</strong>
+              <span class="tag">AI</span>
+            </div>
+            <div class="muted" style="font-size:13px;">IIIT Lucknow &bull; Lucknow, India</div>
+          </div>
+          <p style="margin:0; font-size:14px; font-weight:500;">Builds ML tools that explain themselves</p>
+          <p class="muted" style="margin:0; font-size:13px;">Machine learning researcher focused on computer vision, interpretable AI models, and edge deployment.</p>
+          <div class="tags">
+            <span class="tag">Python (Expert)</span>
+            <span class="tag">PyTorch</span>
+            <span class="tag">Data Viz</span>
+            <span class="tag">SQL</span>
+          </div>
+          <div class="btn-row" style="margin-top:auto;">
+            <a class="btn primary" href="profile.html?id=p2">View Full Resume</a>
+            <label class="btn check-btn"><input type="checkbox" data-sl="p2"><span class="off">Shortlist</span><span class="on">Shortlisted &#10003;</span></label>
+          </div>
+        </article>
+
+        <article class="card stack student-card" data-cat="Web" data-id="p3">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <strong style="font-size:16px;">Sana Qureshi</strong>
+              <span class="tag">Web</span>
+            </div>
+            <div class="muted" style="font-size:13px;">IIIT Lucknow &bull; Lucknow, India</div>
+          </div>
+          <p style="margin:0; font-size:14px; font-weight:500;">Full-stack developer who loves tiny, fast sites</p>
+          <p class="muted" style="margin:0; font-size:13px;">Full-stack software engineer building resilient web apps, real-time messaging backends, and fast UIs.</p>
+          <div class="tags">
+            <span class="tag">JavaScript (Expert)</span>
+            <span class="tag">Node.js</span>
+            <span class="tag">CSS (Expert)</span>
+            <span class="tag">MySQL</span>
+          </div>
+          <div class="btn-row" style="margin-top:auto;">
+            <a class="btn primary" href="profile.html?id=p3">View Full Resume</a>
+            <label class="btn check-btn"><input type="checkbox" data-sl="p3"><span class="off">Shortlist</span><span class="on">Shortlisted &#10003;</span></label>
+          </div>
+        </article>
+
+        <article class="card stack student-card" data-cat="Mobile" data-id="p4">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <strong style="font-size:16px;">Dev Patel</strong>
+              <span class="tag">Mobile</span>
+            </div>
+            <div class="muted" style="font-size:13px;">NIT Trichy &bull; Tiruchirappalli, India</div>
+          </div>
+          <p style="margin:0; font-size:14px; font-weight:500;">Android developer focused on performance</p>
+          <p class="muted" style="margin:0; font-size:13px;">Mobile software developer specializing in Kotlin, Jetpack Compose, and offline-first sync architectures.</p>
+          <div class="tags">
+            <span class="tag">Kotlin (Expert)</span>
+            <span class="tag">Flutter</span>
+            <span class="tag">Firebase</span>
+            <span class="tag">Testing</span>
+          </div>
+          <div class="btn-row" style="margin-top:auto;">
+            <a class="btn primary" href="profile.html?id=p4">View Full Resume</a>
+            <label class="btn check-btn"><input type="checkbox" data-sl="p4"><span class="off">Shortlist</span><span class="on">Shortlisted &#10003;</span></label>
+          </div>
+        </article>
+
+        <article class="card stack student-card" data-cat="AI" data-id="p5">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <strong style="font-size:16px;">Ishita Rao</strong>
+              <span class="tag">AI</span>
+            </div>
+            <div class="muted" style="font-size:13px;">BITS Pilani &bull; Pilani, India</div>
+          </div>
+          <p style="margin:0; font-size:14px; font-weight:500;">Turns messy data into stories people act on</p>
+          <p class="muted" style="margin:0; font-size:13px;">Data scientist and quantitative analyst turning public policy and financial telemetry into clear visual narratives.</p>
+          <div class="tags">
+            <span class="tag">Pandas (Expert)</span>
+            <span class="tag">Tableau (Expert)</span>
+            <span class="tag">Statistics (Expert)</span>
+            <span class="tag">Python (Expert)</span>
+          </div>
+          <div class="btn-row" style="margin-top:auto;">
+            <a class="btn primary" href="profile.html?id=p5">View Full Resume</a>
+            <label class="btn check-btn"><input type="checkbox" data-sl="p5"><span class="off">Shortlist</span><span class="on">Shortlisted &#10003;</span></label>
+          </div>
+        </article>
+
+        <article class="card stack student-card" data-cat="Web" data-id="p6">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <strong style="font-size:16px;">Kabir Singh</strong>
+              <span class="tag">Web</span>
+            </div>
+            <div class="muted" style="font-size:13px;">IIIT Hyderabad &bull; Hyderabad, India</div>
+          </div>
+          <p style="margin:0; font-size:14px; font-weight:500;">Game and graphics programmer</p>
+          <p class="muted" style="margin:0; font-size:13px;">Real-time rendering and systems programmer exploring WebGL shaders, rigid-body physics, and browser graphics.</p>
+          <div class="tags">
+            <span class="tag">Three.js (Expert)</span>
+            <span class="tag">C++ (Expert)</span>
+            <span class="tag">GLSL</span>
+            <span class="tag">JavaScript</span>
+          </div>
+          <div class="btn-row" style="margin-top:auto;">
+            <a class="btn primary" href="profile.html?id=p6">View Full Resume</a>
+            <label class="btn check-btn"><input type="checkbox" data-sl="p6"><span class="off">Shortlist</span><span class="on">Shortlisted &#10003;</span></label>
+          </div>
+        </article>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
