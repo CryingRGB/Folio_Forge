@@ -43,7 +43,6 @@ a {
   padding: 24px 16px;
 }
 
-/*role*/
 body.theme-student .recruiter-only {
   display: none !important;
 }
@@ -52,7 +51,7 @@ body.theme-recruiter .student-only {
   display: none !important;
 }
 
-/*header*/
+
 .topbar {
   background: #ffffff;
   border-bottom: 2px solid #e2e8f0;
@@ -140,7 +139,6 @@ body.theme-recruiter .topbar {
   color: #475569;
 }
 
-/*cards*/
 .card {
   background: #ffffff;
   border: 1px solid #e2e8f0;
@@ -173,7 +171,6 @@ body.theme-recruiter .topbar {
   color: #64748b;
 }
 
-/*login*/
 .auth-wrap {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
@@ -296,7 +293,6 @@ body.theme-recruiter .topbar {
   border-top: 1px solid #e2e8f0;
 }
 
-/*buttons, inputs*/
 .btn-row {
   display: flex;
   gap: 8px;
@@ -336,7 +332,6 @@ body.theme-recruiter .topbar {
   width: 100%;
 }
 
-/* checkbox button */
 .check-btn {
   flex-direction: row;
   align-items: center;
@@ -392,7 +387,6 @@ body.theme-recruiter .topbar {
   user-select: none;
 }
 
-/* filter */
 #cat-all:checked ~ .toolbar label[for="cat-all"],
 #cat-design:checked ~ .toolbar label[for="cat-design"],
 #cat-web:checked ~ .toolbar label[for="cat-web"],
@@ -409,7 +403,6 @@ body.theme-recruiter .topbar {
   color: #ffffff;
 }
 
-/*domain */
 #cat-design:checked ~ #student-grid .student-card:not([data-cat="Design"]),
 #cat-web:checked ~ #student-grid .student-card:not([data-cat="Web"]),
 #cat-ai:checked ~ #student-grid .student-card:not([data-cat="AI"]),
@@ -499,7 +492,6 @@ label {
   margin: 4px 0;
 }
 
-/*resume*/
 .resume-sheet h2 {
   margin: 20px 0 8px;
   padding-bottom: 4px;
